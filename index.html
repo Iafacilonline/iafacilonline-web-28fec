@@ -8,9 +8,154 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-  <link rel="stylesheet" href="/assets/css/style.css" />
-  <!-- Decap CMS -->
-  <script src="https://cdn.decapscms.org/v2.0.0/decap-cms.js"></script>
+
+  <style>
+    :root {
+      --primary: #00f7ff;
+      --secondary: #ff00ff;
+      --bg: #0a0a12;
+      --text-primary: #ffffff;
+      --text-secondary: #a0a0c0;
+      --card-bg: rgba(20, 20, 40, 0.6);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    .main-header {
+      padding: 1.5rem 2rem;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+      background: rgba(10, 10, 18, 0.8);
+      border-bottom: 1px solid rgba(0, 247, 255, 0.2);
+    }
+    .logo {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: 1.8rem;
+      color: var(--primary);
+      text-decoration: none;
+    }
+    .logo span { color: var(--secondary); }
+    .main-nav ul {
+      display: flex;
+      list-style: none;
+      gap: 1.5rem;
+    }
+    .main-nav a {
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.3s;
+    }
+    .main-nav a:hover { color: var(--primary); }
+    #hero {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    #hero canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+    .hero-content {
+      text-align: center;
+      max-width: 800px;
+      padding: 0 2rem;
+      z-index: 1;
+    }
+    .hero-content h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 3rem;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-content p {
+      font-size: 1.2rem;
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 2rem;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--bg);
+      font-family: 'Orbitron', sans-serif;
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      border: 2px solid var(--primary);
+      color: var(--primary);
+    }
+    .btn-outline:hover {
+      background: var(--primary);
+      color: var(--bg);
+    }
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 4rem 0;
+    }
+    .section-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2.2rem;
+      text-align: center;
+      margin-bottom: 3rem;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .main-footer {
+      background: rgba(10, 10, 18, 0.9);
+      padding: 3rem 0;
+      text-align: center;
+      border-top: 1px solid rgba(255, 0, 255, 0.2);
+    }
+    .social-links a {
+      display: inline-block;
+      margin: 0 10px;
+      color: var(--primary);
+      font-size: 1.5rem;
+      transition: color 0.3s;
+    }
+    .social-links a:hover { color: var(--secondary); }
+    .footer-links a {
+      color: var(--text-secondary);
+      margin: 0 10px;
+      text-decoration: none;
+    }
+    .footer-links a:hover { color: var(--primary); }
+    @media (max-width: 768px) {
+      .hero-content h1 { font-size: 2rem; }
+      .main-nav ul { gap: 1rem; font-size: 0.85rem; }
+    }
+  </style>
 </head>
 <body>
   <header class="main-header">
@@ -35,7 +180,7 @@
 
   <section id="hero">
     <canvas id="hero-canvas"></canvas>
-    <div class="hero-content fade-in">
+    <div class="hero-content">
       <h1>Servicios de IA para <span>Partners Tecnológicos</span></h1>
       <p>Ofrecemos soluciones white-label listas para que las integres bajo tu marca. Sin tecnicismos. Con soporte técnico incluido.</p>
       <div class="cta-buttons">
@@ -45,7 +190,7 @@
     </div>
   </section>
 
-  <section id="reels" class="fade-in">
+  <section id="reels">
     <div class="container">
       <h2 class="section-title">🎬 Reels de Impacto</h2>
       <p style="text-align: center; color: var(--text-secondary); margin-bottom: 40px;">
@@ -57,7 +202,7 @@
     </div>
   </section>
 
-  <section id="blog" class="fade-in">
+  <section id="blog">
     <div class="container">
       <h2 class="section-title">Blog IAFácil Online</h2>
       <p style="text-align: center; color: var(--text-secondary); margin-bottom: 40px;">
@@ -95,6 +240,58 @@
     </div>
   </footer>
 
-  <script src="/assets/js/main.js"></script>
+  <script>
+    const canvas = document.getElementById('hero-canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const particles = [];
+    const particleCount = 50;
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 2 + 0.5;
+        this.speedX = Math.random() * 1 - 0.5;
+        this.speedY = Math.random() * 1 - 0.5;
+      }
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        if (this.x > canvas.width || this.x < 0) this.speedX *= -1;
+        if (this.y > canvas.height || this.y < 0) this.speedY *= -1;
+      }
+      draw() {
+        ctx.fillStyle = 'rgba(0, 247, 255, 0.6)';
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    for (let i = 0; i < particleCount; i++) {
+      particles.push(new Particle());
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = 0; i < particles.length; i++) {
+        particles[i].update();
+        particles[i].draw();
+      }
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+  </script>
+
+  <script src="https://cdn.decapscms.org/v2.0.0/decap-cms.js"></script>
 </body>
 </html>
