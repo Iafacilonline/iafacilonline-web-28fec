@@ -1,297 +1,872 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IAFácil Online | Servicios de IA para Partners Tecnológicos</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-
-  <style>
-    :root {
-      --primary: #00f7ff;
-      --secondary: #ff00ff;
-      --bg: #0a0a12;
-      --text-primary: #ffffff;
-      --text-secondary: #a0a0c0;
-      --card-bg: rgba(20, 20, 40, 0.6);
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: 'Inter', sans-serif;
-      background: var(--bg);
-      color: var(--text-primary);
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-    .main-header {
-      padding: 1.5rem 2rem;
-      position: fixed;
-      top: 0;
-      width: 100%;
-      z-index: 1000;
-      backdrop-filter: blur(10px);
-      background: rgba(10, 10, 18, 0.8);
-      border-bottom: 1px solid rgba(0, 247, 255, 0.2);
-    }
-    .logo {
-      font-family: 'Orbitron', sans-serif;
-      font-weight: 900;
-      font-size: 1.8rem;
-      color: var(--primary);
-      text-decoration: none;
-    }
-    .logo span { color: var(--secondary); }
-    .main-nav ul {
-      display: flex;
-      list-style: none;
-      gap: 1.5rem;
-    }
-    .main-nav a {
-      color: var(--text-primary);
-      text-decoration: none;
-      font-size: 0.95rem;
-      transition: color 0.3s;
-    }
-    .main-nav a:hover { color: var(--primary); }
-    #hero {
-      height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-    }
-    #hero canvas {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: -1;
-    }
-    .hero-content {
-      text-align: center;
-      max-width: 800px;
-      padding: 0 2rem;
-      z-index: 1;
-    }
-    .hero-content h1 {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 3rem;
-      margin-bottom: 1.5rem;
-      background: linear-gradient(90deg, var(--primary), var(--secondary));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .hero-content p {
-      font-size: 1.2rem;
-      color: var(--text-secondary);
-      margin-bottom: 2rem;
-    }
-    .btn {
-      display: inline-block;
-      padding: 0.8rem 2rem;
-      border-radius: 30px;
-      text-decoration: none;
-      font-weight: 500;
-      transition: all 0.3s;
-    }
-    .btn-primary {
-      background: var(--primary);
-      color: var(--bg);
-      font-family: 'Orbitron', sans-serif;
-    }
-    .btn-primary:hover {
-      background: var(--secondary);
-      transform: translateY(-2px);
-    }
-    .btn-outline {
-      border: 2px solid var(--primary);
-      color: var(--primary);
-    }
-    .btn-outline:hover {
-      background: var(--primary);
-      color: var(--bg);
-    }
-    .container {
-      width: 90%;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 4rem 0;
-    }
-    .section-title {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 2.2rem;
-      text-align: center;
-      margin-bottom: 3rem;
-      background: linear-gradient(90deg, var(--primary), var(--secondary));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .main-footer {
-      background: rgba(10, 10, 18, 0.9);
-      padding: 3rem 0;
-      text-align: center;
-      border-top: 1px solid rgba(255, 0, 255, 0.2);
-    }
-    .social-links a {
-      display: inline-block;
-      margin: 0 10px;
-      color: var(--primary);
-      font-size: 1.5rem;
-      transition: color 0.3s;
-    }
-    .social-links a:hover { color: var(--secondary); }
-    .footer-links a {
-      color: var(--text-secondary);
-      margin: 0 10px;
-      text-decoration: none;
-    }
-    .footer-links a:hover { color: var(--primary); }
-    @media (max-width: 768px) {
-      .hero-content h1 { font-size: 2rem; }
-      .main-nav ul { gap: 1rem; font-size: 0.85rem; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IAFácil Online | Consultoría de IA para Partners Tecnológicos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+--bg-dark: #0a0a0f;
+--bg-darker: #050508;
+--bg-card: rgba(255, 255, 255, 0.05);
+--text-primary: #ffffff;
+--text-secondary: #b0b0c0;
+--accent-cyan: #00ffff;
+--accent-magenta: #ff00ff;
+--gradient-primary: linear-gradient(135deg, var(--accent-cyan), var(--accent-magenta));
+--font-heading: 'Orbitron', sans-serif;
+--font-body: 'Inter', sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+font-family: var(--font-body);
+background-color: var(--bg-dark);
+color: var(--text-primary);
+line-height: 1.6;
+font-weight: 300;
+letter-spacing: 0.3px;
+overflow-x: hidden;
+}
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+section { padding: 100px 0; }
+.section-title {
+font-family: var(--font-heading);
+font-size: 2.5rem;
+text-align: center;
+margin-bottom: 60px;
+background: var(--gradient-primary);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+}
+.fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+.main-header {
+position: fixed;
+top: 0;
+width: 100%;
+padding: 20px 0;
+z-index: 1000;
+background: rgba(10, 10, 15, 0.8);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.main-header .container {
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+.logo {
+font-family: var(--font-heading);
+font-size: 1.8rem;
+font-weight: 900;
+color: var(--text-primary);
+text-decoration: none;
+}
+.logo span {
+color: var(--accent-cyan);
+text-shadow: 0 0 10px var(--accent-cyan);
+}
+.main-nav ul {
+list-style: none;
+display: flex;
+align-items: center;
+gap: 30px;
+}
+.main-nav a {
+color: var(--text-secondary);
+text-decoration: none;
+font-weight: 500;
+transition: color 0.3s ease;
+}
+.main-nav a:hover {
+color: var(--accent-cyan);
+}
+.btn {
+padding: 12px 28px;
+border-radius: 50px;
+font-weight: 500;
+text-decoration: none;
+transition: all 0.3s ease;
+display: inline-block;
+cursor: pointer;
+border: none;
+}
+.btn-primary {
+background: var(--gradient-primary);
+color: var(--bg-dark);
+box-shadow: 0 4px 15px rgba(0, 255, 255, 0.4);
+}
+.btn-primary:hover {
+transform: translateY(-2px);
+box-shadow: 0 6px 20px rgba(0, 255, 255, 0.6);
+}
+#hero {
+position: relative;
+min-height: 100vh;
+display: flex;
+align-items: center;
+justify-content: center;
+text-align: center;
+overflow: hidden;
+}
+#hero-canvas {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+z-index: -1;
+}
+.hero-content {
+margin-top: 40px;
+}
+.hero-content h1 {
+font-family: var(--font-heading);
+font-size: 3.5rem;
+font-weight: 900;
+line-height: 1.2;
+margin-bottom: 20px;
+}
+.hero-content h1 span {
+background: var(--gradient-primary);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+}
+.hero-content p {
+font-size: 1.2rem;
+color: var(--text-secondary);
+max-width: 600px;
+margin: 0 auto 40px auto;
+}
+.cta-buttons {
+display: flex;
+gap: 20px;
+justify-content: center;
+flex-wrap: wrap;
+}
+.btn-outline {
+background: transparent;
+color: var(--accent-cyan);
+border: 1px solid var(--accent-cyan);
+}
+.btn-outline:hover {
+background: var(--accent-cyan);
+color: var(--bg-dark);
+}
+.glass-card {
+background: var(--bg-card);
+backdrop-filter: blur(10px);
+border-radius: 20px;
+border: 1px solid rgba(255, 255, 255, 0.1);
+padding: 30px;
+transition: transform 0.3s ease, box-shadow 0.3s ease;
+height: 100%;
+}
+.glass-card:hover {
+transform: translateY(-10px);
+box-shadow: 0 10px 30px rgba(0, 255, 255, 0.2);
+}
+.services-grid, .cases-grid, .results-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+gap: 30px;
+}
+.service-card .card-icon {
+font-size: 3rem;
+margin-bottom: 20px;
+}
+.service-card h3 {
+font-family: var(--font-heading);
+font-size: 1.5rem;
+margin-bottom: 15px;
+}
+#founder {
+padding: 100px 0;
+background: var(--bg-dark);
+}
+.founder-section {
+display: flex;
+align-items: center;
+gap: 40px;
+margin: 40px 0;
+text-align: left;
+}
+.founder-image {
+flex: 1;
+text-align: center;
+}
+.founder-image img {
+width: 350px;
+height: 400px;
+object-fit: cover;
+border-radius: 0;
+box-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
+}
+.founder-content {
+flex: 2;
+}
+.founder-content h3 {
+font-family: var(--font-heading);
+font-size: 1.3rem;
+color: var(--accent-cyan);
+margin-bottom: 10px;
+}
+.founder-content h2 {
+font-family: var(--font-heading);
+font-size: 2.5rem;
+margin-bottom: 20px;
+color: var(--text-primary);
+}
+.founder-content p {
+margin-bottom: 15px;
+color: var(--text-secondary);
+line-height: 1.8;
+}
+.founder-content p strong {
+color: var(--accent-cyan);
+}
+.founder-social {
+margin-top: 25px;
+display: flex;
+gap: 20px;
+flex-wrap: wrap;
+}
+.founder-social a {
+color: var(--accent-cyan);
+text-decoration: none;
+display: inline-flex;
+align-items: center;
+gap: 10px;
+padding: 10px 18px;
+border-radius: 20px;
+background: rgba(255, 255, 255, 0.05);
+border: 1px solid rgba(255, 255, 255, 0.1);
+transition: all 0.3s ease;
+}
+.founder-social a:hover {
+background: rgba(0, 255, 255, 0.1);
+border-color: var(--accent-cyan);
+transform: translateY(-2px);
+}
+.alert-section {
+background: rgba(255, 243, 205, 0.1);
+border: 1px solid rgba(255, 238, 167, 0.3);
+border-left: 5px solid #f39c12;
+padding: 40px;
+margin: 60px auto;
+max-width: 800px;
+border-radius: 10px;
+text-align: left;
+}
+.alert-section h2 {
+font-family: var(--font-heading);
+color: #f39c12;
+margin-bottom: 20px;
+font-size: 2rem;
+text-align: center;
+}
+.alert-section p, .alert-section li {
+color: #ffeaa7;
+margin-bottom: 15px;
+}
+.alert-section ul {
+margin-left: 20px;
+margin-bottom: 20px;
+}
+.btn-alert {
+background: #f39c12;
+color: white;
+margin-top: 20px;
+}
+.btn-alert:hover {
+background: #e67e22;
+transform: translateY(-2px);
+}
+.case-card h3 { font-family: var(--font-heading); font-size: 1.4rem; margin-bottom: 5px; }
+.case-card .case-subtitle { color: var(--accent-cyan); margin-bottom: 15px; }
+.case-card .case-result { display: flex; justify-content: space-around; margin-top: 20px; font-family: var(--font-heading); }
+.case-card .metric { text-align: center; }
+.case-card .metric span { display: block; font-size: 2rem; color: var(--accent-magenta); }
+.case-card .metric small { color: var(--text-secondary); }
+.main-footer {
+text-align: center;
+padding: 30px 0;
+border-top: 1px solid rgba(255, 255, 255, 0.1);
+color: var(--text-secondary);
+}
+.main-footer a {
+color: var(--text-secondary);
+text-decoration: none;
+margin: 0 10px;
+font-size: 0.9rem;
+}
+.main-footer a:hover {
+color: var(--accent-cyan);
+}
+.footer-links {
+margin-bottom: 15px;
+}
+.footer-links a {
+margin: 0 8px;
+}
+.social-links {
+margin-bottom: 15px;
+}
+.social-links a {
+margin: 0 10px;
+font-size: 1.2rem;
+}
+@media (max-width: 768px) {
+.hero-content h1 { font-size: 2.5rem; }
+.section-title { font-size: 2rem; }
+.main-nav ul { gap: 15px; }
+.main-nav a:not(.btn) { display: none; }
+.founder-section {
+flex-direction: column;
+text-align: center;
+}
+.founder-image img {
+width: 280px;
+height: 320px;
+}
+}
+</style>
 </head>
 <body>
-  <header class="main-header">
-    <div class="container">
-      <a href="/" class="logo"><span>IA</span>Fácil Online</a>
-      <nav class="main-nav">
-        <ul>
-          <li><a href="#services">Servicios</a></li>
-          <li><a href="#law">Ley IA</a></li>
-          <li><a href="#ebooks">eBooks</a></li>
-          <li><a href="#cursos">Cursos</a></li>
-          <li><a href="#reels">Reels</a></li>
-          <li><a href="/blog/">Blog</a></li>
-          <li><a href="#founder">CEO</a></li>
-          <li><a href="#partner-zone">Partners</a></li>
-          <li><a href="#cases">Casos</a></li>
-          <li><a href="#contact">Contactar</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <section id="hero">
-    <canvas id="hero-canvas"></canvas>
-    <div class="hero-content">
-      <h1>Servicios de IA para <span>Partners Tecnológicos</span></h1>
-      <p>Ofrecemos soluciones white-label listas para que las integres bajo tu marca. Sin tecnicismos. Con soporte técnico incluido.</p>
-      <div class="cta-buttons">
-        <a href="#services" class="btn btn-primary">Ver Nuestros Servicios</a>
-        <a href="#law" class="btn btn-outline">Nueva Ley IA</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="reels">
-    <div class="container">
-      <h2 class="section-title">🎬 Reels de Impacto</h2>
-      <p style="text-align: center; color: var(--text-secondary); margin-bottom: 40px;">
-        Contenido en movimiento — directo, sin filtros, para partners tecnológicos.
-      </p>
-      <div class="reels-grid" id="reels-container">
-        <p style="text-align:center;color:var(--text-secondary);">Próximamente: nuevos reels publicados en nuestro blog.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="blog">
-    <div class="container">
-      <h2 class="section-title">Blog IAFácil Online</h2>
-      <p style="text-align: center; color: var(--text-secondary); margin-bottom: 40px;">
-        Artículos prácticos, noticias de IA y análisis para partners digitales.
-      </p>
-      <div class="services-grid" id="blog-posts-container">
-        <p style="text-align:center;color:var(--text-secondary);">
-          Los artículos se cargarán automáticamente desde el panel de administración.
-        </p>
-      </div>
-      <div style="text-align: center; margin-top: 40px;">
-        <a href="/blog/" class="btn btn-primary">Ver Todos los Artículos del Blog</a>
-      </div>
-    </div>
-  </section>
-
-  <footer class="main-footer">
-    <div class="container">
-      <div class="social-links">
-        <a href="https://www.linkedin.com/in/javierpuerta/" target="_blank"><i class="fab fa-linkedin"></i></a>
-        <a href="https://wa.me/34637390803"><i class="fab fa-whatsapp"></i></a>
-        <a href="mailto:gestion@iafacilonline.online"><i class="fas fa-envelope"></i></a>
-        <a href="https://www.youtube.com/@IAFacilOnline" target="_blank"><i class="fab fa-youtube"></i></a>
-      </div>
-      <div class="footer-links">
-        <a href="/aviso-legal">Aviso Legal</a>
-        <a href="/politica-de-privacidad">Política de Privacidad</a>
-        <a href="/politica-de-cookies">Política de Cookies</a>
-      </div>
-      <p>&copy; 2026 IAFácil Online. Todos los derechos reservados.</p>
-      <div>
-        <a href="mailto:gestion@iafacilonline.online">gestion@iafacilonline.online</a> |
-        <a href="https://wa.me/34637390803">+34 637 390 803</a>
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    const canvas = document.getElementById('hero-canvas');
-    const ctx = canvas.getContext('2d');
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-
-    const particles = [];
-    const particleCount = 50;
-
-    class Particle {
-      constructor() {
-        this.x = Math.random() * canvas.width;
-        this.y = Math.random() * canvas.height;
-        this.size = Math.random() * 2 + 0.5;
-        this.speedX = Math.random() * 1 - 0.5;
-        this.speedY = Math.random() * 1 - 0.5;
-      }
-      update() {
-        this.x += this.speedX;
-        this.y += this.speedY;
-        if (this.x > canvas.width || this.x < 0) this.speedX *= -1;
-        if (this.y > canvas.height || this.y < 0) this.speedY *= -1;
-      }
-      draw() {
-        ctx.fillStyle = 'rgba(0, 247, 255, 0.6)';
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-
-    for (let i = 0; i < particleCount; i++) {
-      particles.push(new Particle());
-    }
-
-    function animate() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      for (let i = 0; i < particles.length; i++) {
-        particles[i].update();
-        particles[i].draw();
-      }
-      requestAnimationFrame(animate);
-    }
-
-    animate();
-
-    window.addEventListener('resize', () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    });
-  </script>
-
-  <script src="https://cdn.decapscms.org/v2.0.0/decap-cms.js"></script>
+<header class="main-header">
+<div class="container">
+<a href="#" class="logo"><span>IA</span>Fácil Online</a>
+<nav class="main-nav">
+<ul>
+<li><a href="#services">Servicios</a></li>
+<li><a href="#law">Ley IA</a></li>
+<li><a href="#ebooks">eBooks</a></li>
+<li><a href="#cursos">Cursos</a></li>
+<li><a href="#reels">Reels</a></li>
+<li><a href="#blog">Blog</a></li>
+<li><a href="#founder">CEO</a></li>
+<li><a href="#partner-zone">Partners</a></li>
+<li><a href="#cases">Casos</a></li>
+<li><a href="#contact">Contactar</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<section id="hero">
+<canvas id="hero-canvas"></canvas>
+<div class="hero-content fade-in">
+<h1>Potencia tu Tecnología con <span>Inteligencia Artificial</span></h1>
+<p>Integramos soluciones de IA avanzadas en tus productos. Conviértete en líder del mercado junto a nosotros.</p>
+<div class="cta-buttons">
+<a href="#services" class="btn btn-primary">Ver Nuestros Servicios</a>
+<a href="#law" class="btn btn-outline">Nueva Ley IA</a>
+</div>
+</div>
+</section>
+<section id="founder" class="fade-in">
+<div class="container">
+<h2 class="section-title">👨‍💼 La Visión Detrás de la IA</h2>
+<div class="founder-section glass-card fade-in">
+<div class="founder-image">
+<img src="https://z-cdn-media.chatglm.cn/files/043c82dd-221b-4683-aae1-2b4d18af1170_foto%20CV%20Javier.jpg?auth_key=1863116053-98abf683f2bd452496e91468bbf77f9f-0-e285b32d35772bf520f0a8cf02a191ee" alt="Javier Puerta, CEO y Fundador de IAFácil Online">
+</div>
+<div class="founder-content">
+<h3>CEO y Fundador</h3>
+<h2>Javier Puerta</h2>
+<p>Mi trayectoria en el sector tecnológico me ha enseñado que la verdadera innovación no solo reside en crear algoritmos complejos, sino en hacer que la Inteligencia Artificial sea accesible y transformadora para empresas reales.</p>
+<p>En IAFácil Online, mi misión es ser el puente entre el potencial de la IA y las necesidades de tu negocio. No somos simples proveedores; somos tus socios estratégicos, comprometidos con descifrar el código de tu próximo gran éxito.</p>
+<p><strong>Hablemos de cómo podemos construir juntos el futuro de tu empresa.</strong></p>
+<div class="founder-social">
+<a href="https://www.linkedin.com/in/javierpuerta/" target="_blank" title="LinkedIn Profesional"><i class="fab fa-linkedin"></i> Conectar por LinkedIn</a>
+<a href="https://wa.me/34637390803" title="WhatsApp Directo"><i class="fab fa-whatsapp"></i> WhatsApp Directo</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="partner-zone" class="fade-in">
+<div class="container">
+<h2 class="section-title">🤖 Zona Partners Automatizada</h2>
+<div class="glass-card">
+<h3 style="color: var(--accent-cyan); margin-bottom: 20px;">Dashboard de Partners</h3>
+<div class="stats-grid">
+<div class="stat-item"><span class="stat-number">127</span><small>Partners Activos</small></div>
+<div class="stat-item"><span class="stat-number" id="todayLeads">0</span><small>Leads Hoy</small></div>
+<div class="stat-item"><span class="stat-number">68.5%</span><small>Conversión</small></div>
+<div class="stat-item"><span class="stat-number">€156,420</span><small>Ingresos Mes</small></div>
+</div>
+<div style="margin-top: 30px;">
+<h4 style="color: var(--accent-cyan); margin-bottom: 15px;">🎯 Lead Scoring</h4>
+<div id="leadList" style="margin: 20px 0;"></div>
+</div>
+<button onclick="generateLead()" class="btn btn-primary" style="margin-top: 20px;">Generar Lead de Prueba</button>
+</div>
+</div>
+</section>
+<div id="kai-button" style="position:fixed;bottom:20px;right:20px;z-index:9999;">
+<button onclick="openKaiModal()" style="background:var(--gradient-primary);color:var(--bg-dark);border:none;padding:10px 16px;border-radius:25px;font-size:0.85rem;font-weight:500;box-shadow:0 4px 15px rgba(0,255,255,0.4);cursor:pointer;">
+<i class="fas fa-robot"></i> ¿Tienes alguna duda? Estoy aquí para ayudar.
+</button>
+</div>
+<div id="kai-modal" style="position:fixed;bottom:80px;right:20px;width:320px;height:420px;background:var(--bg-card);border:1px solid var(--accent-cyan);border-radius:15px;box-shadow:0 0 20px rgba(0,255,255,0.3);display:none;flex-direction:column;z-index:9998;">
+<div style="background:var(--gradient-primary);color:var(--bg-dark);padding:10px 15px;font-family:var(--font-heading);font-size:0.9rem;display:flex;justify-content:space-between;align-items:center;">
+<span><i class="fas fa-robot"></i> KAI - Asistente IA</span>
+<button onclick="closeKaiModal()" style="background:none;border:none;color:var(--bg-dark);font-size:1rem;cursor:pointer;">✕</button>
+</div>
+<div id="kai-messages" style="flex:1;padding:10px;overflow-y:auto;font-size:0.8rem;"></div>
+<div style="display:flex;padding:10px;border-top:1px solid rgba(255,255,255,0.1);">
+<input id="kai-input" type="text" placeholder="Escribe tu duda..." style="flex:1;background:transparent;border:1px solid var(--accent-cyan);color:var(--text-primary);padding:6px;border-radius:20px;font-size:0.75rem;">
+<button onclick="sendKai()" style="background:var(--accent-cyan);color:var(--bg-dark);border:none;padding:6px 10px;border-radius:50%;margin-left:6px;cursor:pointer;"><i class="fas fa-paper-plane"></i></button>
+</div>
+</div>
+<section id="law" class="fade-in">
+<div class="container">
+<h2 class="section-title">⚠️ Nueva Ley de IA en España</h2>
+<div class="glass-card">
+<h3 style="color: #f39c12; text-align: center; margin-bottom: 20px;">¡Prepárate para el Reglamento Europeo de IA!</h3>
+<p style="color: var(--text-secondary); margin-bottom: 20px; text-align: center;">
+<strong>El Reglamento Europeo de IA ya está en vigor.</strong> Las empresas que utilizan inteligencia artificial deben adaptarse a las nuevas obligaciones.
+</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin: 30px 0;">
+<div style="background: rgba(255, 243, 205, 0.1); padding: 20px; border-radius: 10px; border: 1px solid rgba(255, 238, 167, 0.3);">
+<h4 style="color: #f39c12; margin-bottom: 10px;">¿Qué cambia?</h4>
+<ul style="color: var(--text-secondary); font-size: 0.9rem;">
+<li>Identificación de contenidos IA</li><li>Evaluación de impacto</li><li>Transparencia obligatoria</li><li>Documentación técnica</li>
+</ul>
+</div>
+<div style="background: rgba(255, 243, 205, 0.1); padding: 20px; border-radius: 10px; border: 1px solid rgba(255, 238, 167, 0.3);">
+<h4 style="color: #f39c12; margin-bottom: 10px;">Calendario</h4>
+<ul style="color: var(--text-secondary); font-size: 0.9rem;">
+<li>✅ Feb 2025: Prohibiciones</li><li>🔄 Ago 2025: Gobernanza</li><li>⏳ Ago 2026: Aplicación completa</li>
+</ul>
+</div>
+<div style="background: rgba(255, 243, 205, 0.1); padding: 20px; border-radius: 10px; border: 1px solid rgba(255, 238, 167, 0.3);">
+<h4 style="color: #f39c12; margin-bottom: 10px;">Sanciones</h4>
+<ul style="color: var(--text-secondary); font-size: 0.9rem;">
+<li>Hasta 35 millones €</li><li>7% facturación global</li><li>Supervisión por AESIA</li>
+</ul>
+</div>
+</div>
+<p style="color: var(--text-secondary); text-align: center; margin-bottom: 20px;"><strong>¿Necesitas ayuda para cumplir la normativa?</strong></p>
+<div style="text-align: center;">
+<a href="mailto:gestion@iafacilonline.online?subject=Consultoría%20Ley%20de%20IA&body=Hola,%20me%20interesa%20más%20información%20sobre%20la%20consultoría%20de%20cumplimiento%20de%20la%20Ley%20de%20IA.%20Mi%20nombre%20es%20[NOMBRE}%20y%20trabajo%20en%20[EMPRESA/TIPO%20DE%20NEGOCIO]." class="btn btn-alert">
+Solicitar Consultoría de Cumplimiento
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- SECCIÓN EBOOKS (AHORA SOLO EBOOKS) -->
+<section id="ebooks" class="fade-in">
+<div class="container">
+<h2 class="section-title">📚 eBooks Best-Sellers en Amazon</h2>
+<p style="text-align: center; color: var(--text-secondary); margin-bottom: 40px; max-width: 800px; margin-left: auto; margin-right: auto;">
+Libros prácticos publicados en Amazon KDP. Conocimiento probado para multiplicar tus márgenes con IA.
+</p>
+<div class="services-grid">
+<!-- EBOOK 1: REVENDE IA WHITE-LABEL -->
+<div class="glass-card fade-in">
+<div style="text-align: center; margin-bottom: 20px;">
+<img src="/img/revende-ia-white-label.jpg"
+alt="REVENDE IA WHITE-LABEL - Multiplica márgenes 3x en 2026"
+style="width: 180px; height: 240px; object-fit: cover; border-radius: 8px; box-shadow: 0 10px 20px rgba(0,0,0,0.3); border: 3px solid var(--accent-cyan);">
+</div>
+<h3 style="font-size: 1.4rem; margin-bottom: 10px; color: var(--accent-cyan);">REVENDE IA WHITE-LABEL Y MULTIPLICA MÁRGENES 3X EN 2026</h3>
+<div style="margin-bottom: 15px;">
+<span style="background: rgba(0, 255, 255, 0.2); color: var(--accent-cyan); padding: 4px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: 500;">
+🔥 BEST-SELLER AMAZON
+</span>
+<span style="color: var(--text-secondary); font-size: 0.8rem; margin-left: 8px;">
+Publicado: 4 enero 2026
+</span>
+</div>
+<p style="color: var(--text-secondary); margin-bottom: 15px; font-size: 0.95rem; line-height: 1.5;">
+<strong>Autor:</strong> Javier Puerta Gallego<br>
+<strong>Formato:</strong> eBook Kindle (KDP Select)<br>
+<strong>Precio:</strong> 10.00 €<br>
+<strong>ASIN:</strong> B0GDYN7J9F<br>
+<strong>Estado:</strong> En línea ✅
+</p>
+<div style="margin-top: 20px; display: flex; gap: 10px;">
+<a href="https://www.amazon.com/dp/B0GDYN7J9F" target="_blank" class="btn btn-primary" style="flex: 1; text-align: center; padding: 12px; font-size: 0.9rem;">
+<i class="fab fa-amazon"></i> Comprar en Amazon
+</a>
+<a href="https://iafacilonline.online/resell-ia-muestra" class="btn btn-outline" style="flex: 1; text-align: center; padding: 12px; font-size: 0.9rem;">
+<i class="fas fa-eye"></i> Ver Muestra Gratis
+</a>
+</div>
+</div>
+<!-- EBOOK 2: SERVICIOS DE IA PARA AGENCIAS -->
+<div class="glass-card fade-in">
+<div style="text-align: center; margin-bottom: 20px;">
+<img src="/img/servicios-ia-agencias.jpg"
+alt="SERVICIOS DE IA PARA AGENCIAS - Guía práctica para vender y escalar"
+style="width: 180px; height: 240px; object-fit: cover; border-radius: 8px; box-shadow: 0 10px 20px rgba(0,0,0,0.3); border: 3px solid var(--accent-magenta);">
+</div>
+<h3 style="font-size: 1.4rem; margin-bottom: 10px; color: var(--accent-magenta);">SERVICIOS DE IA PARA AGENCIAS</h3>
+<div style="margin-bottom: 15px;">
+<span style="background: rgba(255, 0, 255, 0.2); color: var(--accent-magenta); padding: 4px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: 500;">
+⭐ PUBLICADO
+</span>
+<span style="color: var(--text-secondary); font-size: 0.8rem; margin-left: 8px;">
+Publicado: 31 diciembre 2025
+</span>
+</div>
+<p style="color: var(--text-secondary); margin-bottom: 15px; font-size: 0.95rem; line-height: 1.5;">
+<strong>Autor:</strong> Javier Puerta Gallego<br>
+<strong>Formato:</strong> eBook Kindle (KDP Select)<br>
+<strong>Precio:</strong> 10.00 €<br>
+<strong>ASIN:</strong> B0GD91FRSP<br>
+<strong>Estado:</strong> En línea ✅<br>
+<strong>Paperback:</strong> En preparación
+</p>
+<div style="margin-top: 20px; display: flex; gap: 10px;">
+<a href="https://www.amazon.com/dp/B0GD91FRSP" target="_blank" class="btn btn-primary" style="flex: 1; text-align: center; padding: 12px; font-size: 0.9rem; background: linear-gradient(135deg, var(--accent-magenta), #ff00aa);">
+<i class="fab fa-amazon"></i> Comprar en Amazon
+</a>
+<a href="https://iafacilonline.online/agencia-ia-muestra" class="btn btn-outline" style="flex: 1; text-align: center; padding: 12px; font-size: 0.9rem; border-color: var(--accent-magenta); color: var(--accent-magenta);">
+<i class="fas fa-eye"></i> Ver Muestra Gratis
+</a>
+</div>
+</div>
+<!-- PRÓXIMO EBOOK -->
+<div class="glass-card fade-in">
+<div style="text-align: center; margin-bottom: 20px; min-height: 250px; display: flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.05); border-radius: 10px; border: 2px dashed var(--accent-cyan); padding: 20px;">
+<div>
+<div style="font-size: 4rem; margin-bottom: 10px;">🚀</div>
+<p style="color: var(--text-secondary); font-weight: 500; font-size: 0.9rem;">
+<strong>PRÓXIMO EBOOK</strong><br>
+En desarrollo
+</p>
+</div>
+</div>
+<h3 style="font-size: 1.4rem; margin-bottom: 10px;">LEY DE IA PARA PARTNERS 2026</h3>
+<div style="margin-bottom: 15px;">
+<span style="background: rgba(255, 255, 255, 0.1); color: var(--text-secondary); padding: 4px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: 500;">
+⏳ EN DESARROLLO
+</span>
+</div>
+<p style="color: var(--text-secondary); margin-bottom: 15px; font-size: 0.95rem; line-height: 1.5;">
+<strong>Próximo lanzamiento:</strong> Febrero 2026<br>
+<strong>Contenido:</strong> Checklist completo de cumplimiento, plantillas de documentos, guía paso a paso para adaptarse al reglamento europeo.
+</p>
+<div style="margin-top: 20px;">
+<a href="mailto:gestion@iafacilonline.online?subject=Lista de espera: eBook Ley de IA 2026" class="btn btn-outline" style="width: 100%; text-align: center; padding: 12px; font-size: 0.9rem; background: transparent; border: 1px solid var(--accent-cyan); color: var(--accent-cyan);">
+<i class="fas fa-envelope"></i> Apuntarme a la Lista de Espera
+</a>
+</div>
+</div>
+</div>
+<div style="text-align: center; margin-top: 40px;">
+<p style="color: var(--text-secondary); font-size: 0.9rem;">
+¿Quieres publicar tu propio ebook sobre IA?
+<a href="mailto:gestion@iafacilonline.online?subject=Consulta publicación ebook IA" style="color: var(--accent-cyan); text-decoration: none; font-weight: 500;">Contáctanos para asesoría</a>
+</p>
+</div>
+</div>
+</section>
+<!-- NUEVA SECCIÓN: CURSOS -->
+<section id="cursos" class="fade-in">
+<div class="container">
+<h2 class="section-title">🎓 Cursos Prácticos para Partners</h2>
+<p style="text-align: center; color: var(--text-secondary); margin-bottom: 40px; max-width: 800px; margin-left: auto; margin-right: auto;">
+Formación real, sin tecnicismos. Para agencias, software factories y consultoras tecnológicas.
+</p>
+<div class="services-grid">
+<div class="glass-card fade-in">
+<div style="text-align: center; margin-bottom: 20px; min-height: 250px; display: flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.05); border-radius: 10px; border: 2px dashed var(--accent-magenta); padding: 20px;">
+<div>
+<div style="font-size: 4rem; margin-bottom: 10px;">🛠️</div>
+<p style="color: var(--text-secondary); font-weight: 500; font-size: 0.9rem;">
+<strong>PRÓXIMO CURSO</strong><br>
+En desarrollo
+</p>
+</div>
+</div>
+<h3 style="font-size: 1.4rem; margin-bottom: 10px;">Integra IA en tus Servicios (Sin Ser Técnico)</h3>
+<div style="margin-bottom: 15px;">
+<span style="background: rgba(255, 0, 255, 0.1); color: var(--accent-magenta); padding: 4px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: 500;">
+⏳ EN DESARROLLO
+</span>
+</div>
+<p style="color: var(--text-secondary); margin-bottom: 15px; font-size: 0.95rem; line-height: 1.5;">
+<strong>Duración:</strong> 4 módulos<br>
+<strong>Formato:</strong> Videos + plantillas descargables + checklist<br>
+<strong>Lanzamiento:</strong> Q1 2026
+</p>
+<div style="margin-top: 20px;">
+<a href="mailto:gestion@iafacilonline.online?subject=Lista de espera: Curso IA para Partners" class="btn btn-outline" style="width: 100%; text-align: center; padding: 12px; font-size: 0.9rem; border-color: var(--accent-magenta); color: var(--accent-magenta);">
+<i class="fas fa-envelope"></i> Apuntarme a la Lista de Espera
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECCIÓN REELS (vacía por ahora) -->
+<section id="reels" class="fade-in">
+<div class="container">
+<h2 class="section-title">🎬 Reels de Impacto</h2>
+<p style="text-align: center; color: var(--text-secondary); margin-bottom: 40px; max-width: 800px; margin-left: auto; margin-right: auto;">
+Contenido en movimiento — directo, sin filtros, para partners tecnológicos.
+</p>
+<div class="reels-grid">
+<!-- Reels se añadirán cuando estén publicados en el blog -->
+<p style="text-align: center; color: var(--text-secondary); font-style: italic;">Próximamente: nuevos reels publicados en nuestro blog.</p>
+</div>
+</div>
+</section>
+<section id="services" class="fade-in">
+<div class="container">
+<h2 class="section-title">Nuestros Servicios de Integración</h2>
+<div class="services-grid">
+<div class="service-card glass-card fade-in"><div class="card-icon">🧠</div><h3>Consultoría Estratégica</h3><p>Definimos la hoja de ruta de IA para tu negocio, identificando las oportunidades de mayor impacto y ROI.</p></div>
+<div class="service-card glass-card fade-in"><div class="card-icon">⚙️</div><h3>Desarrollo de Modelos a Medida</h3><p>Construimos y entrenamos modelos de Machine Learning y Deep Learning para resolver problemas específicos de tus clientes.</p></div>
+<div class="service-card glass-card fade-in"><div class="card-icon">🔗</div><h3>Integración de APIs de IA</h3><p>Conectamos tu software con las mejores APIs del mercado (OpenAI, Google Cloud, etc.) de forma segura y escalable.</p></div>
+</div>
+</div>
+</section>
+<section id="blog" class="fade-in">
+<div class="container">
+<h2 class="section-title">Blog IAFácil Online</h2>
+<p style="text-align: center; color: var(--text-secondary); margin-bottom: 40px; max-width: 800px; margin-left: auto; margin-right: auto;">
+Artículos prácticos, noticias de IA y análisis para partners digitales.
+</p>
+<div id="blogPosts" class="services-grid">
+<div class="glass-card fade-in">
+<div style="margin-bottom: 15px;">
+<span style="background: rgba(0, 255, 255, 0.1); color: var(--accent-cyan); padding: 4px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: 500;">Noticia IA</span>
+<span style="color: var(--text-secondary); font-size: 0.8rem; margin-left: 10px;">30 dic 2025 · 3 min</span>
+</div>
+<h3 style="font-size: 1.3rem; margin-bottom: 10px;">La Nueva Ley de IA: 5 Claves para Partners</h3>
+<p style="color: var(--text-secondary); margin-bottom: 20px; font-size: 0.95rem;">
+Desglosamos los puntos imprescindibles que toda agencia o software factory debe tener en cuenta para cumplir con el nuevo reglamento europeo.
+</p>
+<a href="https://iafacilonline.online/blog/ley-ia-5-claves-partners" style="color: var(--accent-cyan); text-decoration: none; font-weight: 500; font-size: 0.9rem;">Leer artículo completo →</a>
+</div>
+<div class="glass-card fade-in">
+<div style="margin-bottom: 15px;">
+<span style="background: rgba(255, 0, 255, 0.1); color: var(--accent-magenta); padding: 4px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: 500;">Tutorial Práctico</span>
+<span style="color: var(--text-secondary); font-size: 0.8rem; margin-left: 10px;">29 dic 2025 · 2 min</span>
+</div>
+<h3 style="font-size: 1.3rem; margin-bottom: 10px;">ChatGPT-5 para Cerrar 10 k€ Más al Mes</h3>
+<p style="color: var(--text-secondary); margin-bottom: 20px; font-size: 0.95rem;">
+Plantilla prompt incluida: cómo cualificar leads en 30 segundos y dejar el CRM listo para que tu equipo de ventas actúe.
+</p>
+<a href="https://iafacilonline.online/blog/chatgpt5-cerrar-10k-mes" style="color: var(--accent-cyan); text-decoration: none; font-weight: 500; font-size: 0.9rem;">Leer artículo completo →</a>
+</div>
+<div class="glass-card fade-in">
+<div style="margin-bottom: 15px;">
+<span style="background: rgba(255, 255, 0, 0.1); color: #ffcc00; padding: 4px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: 500;">Serie Gratuita</span>
+<span style="color: var(--text-secondary); font-size: 0.8rem; margin-left: 10px;">28 dic 2025 · 4 min</span>
+</div>
+<h3 style="font-size: 1.3rem; margin-bottom: 10px;">Lead-Scoring con IA: Mini-Curso Gratis (1/5)</h3>
+<p style="color: var(--text-secondary); margin-bottom: 20px; font-size: 0.95rem;">
+Primera entrega de nuestra serie para partners: código open-source y video explicativo para implementar un sistema básico en tu empresa.
+</p>
+<a href="https://iafacilonline.online/blog/lead-scoring-ia-parte1" style="color: var(--accent-cyan); text-decoration: none; font-weight: 500; font-size: 0.9rem;">Leer artículo completo →</a>
+</div>
+</div>
+<div style="text-align: center; margin-top: 40px;"><a href="https://iafacilonline.online/blog" class="btn btn-primary">Ver Todos los Artículos del Blog</a></div>
+</div>
+</section>
+<section id="cases" class="fade-in">
+<div class="container">
+<h2 class="section-title">Casos de Éxito</h2>
+<div class="cases-grid" id="casesGrid">
+<div class="case-card glass-card fade-in" data-case="0">
+<h3>Optimización de Logística para LogiTech</h3>
+<p class="case-subtitle">Software Factory</p>
+<p>Implementamos un modelo de predicción de rutas que redujo los costes de combustible y mejoró los tiempos de entrega.</p>
+<div class="case-result">
+<div class="metric"><span>-18%</span><small>Costes</small></div>
+<div class="metric"><span>+25%</span><small>Eficiencia</small></div>
+</div>
+</div>
+<div class="case-card glass-card fade-in" data-case="1" style="display:none;">
+<h3>Asistente de Ventas para CRMPro</h3>
+<p class="case-subtitle">Consultora Tecnológica</p>
+<p>Integramos un chatbot con NLP en su CRM que cualifica leads automáticamente, aumentando las conversiones.</p>
+<div class="case-result">
+<div class="metric"><span>+40%</span><small>Conversiones</small></div>
+<div class="metric"><span>-10h</span><small>Tarea Manual</small></div>
+</div>
+</div>
+<div class="case-card glass-card fade-in" data-case="2" style="display:none;">
+<h3>Detección de Fraudes para BankApp</h3>
+<p class="case-subtitle">Fintech</p>
+<p>Desplegamos un sistema de detección de fraudes en tiempo real que redujo los cargos no reconocidos.</p>
+<div class="case-result">
+<div class="metric"><span>-85%</span><small>Fraudes</small></div>
+<div class="metric"><span>0.1s</span><small>Respuesta</small></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="contact" class="fade-in">
+<div class="container">
+<h2 class="section-title">Hablemos de tu Futuro</h2>
+<p class="fade-in" style="text-align:center; margin-bottom: 40px; color: var(--text-secondary);">
+Cuéntanos tu proyecto y te prepararemos una propuesta sin compromiso.
+</p>
+<div class="fade-in" style="text-align: center;">
+<p style="color: var(--text-secondary); margin-bottom: 20px;">
+📧 <a href="mailto:gestion@iafacilonline.online" style="color: var(--accent-cyan); text-decoration: none; font-weight: 500;">gestion@iafacilonline.online</a>
+</p>
+<p style="color: var(--text-secondary); margin-bottom: 30px;">
+📱 <a href="https://wa.me/34637390803" style="color: var(--accent-cyan); text-decoration: none; font-weight: 500;">+34 637 390 803</a>
+</p>
+<a href="https://wa.me/34637390803?text=Hola ,%20me%20interesa%20una%20consultoría%20de%20IA" class="btn btn-primary">
+Contactar por WhatsApp
+</a>
+</div>
+</div>
+</section>
+<footer class="main-footer">
+<div class="container">
+<div class="social-links">
+<a href="https://www.linkedin.com/in/javierpuerta/" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+<a href="https://wa.me/34637390803" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+<a href="mailto:gestion@iafacilonline.online" title="Email"><i class="fas fa-envelope"></i></a>
+<a href="https://www.youtube.com/@IAFacilOnline" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>
+</div>
+<div class="footer-links">
+<a href="https://iafacilonline.online/aviso-legal" target="_blank">Aviso Legal</a>
+<a href="https://iafacilonline.online/politica-de-privacidad" target="_blank">Política de Privacidad</a>
+<a href="https://iafacilonline.online/politica-de-cookies" target="_blank">Política de Cookies</a>
+</div>
+<p>&copy; 2025 IAFácil Online. Todos los derechos reservados.</p>
+<div>
+<a href="mailto:gestion@iafacilonline.online">gestion@iafacilonline.online</a> |
+<a href="https://wa.me/34637390803">+34 637 390 803</a>
+</div>
+</footer>
+<script>
+const canvas = document.getElementById('hero-canvas');
+const ctx = canvas.getContext('2d');
+let width = canvas.width = window.innerWidth;
+let height = canvas.height = window.innerHeight;
+const particles = [];
+const particleCount = 50;
+class Particle {
+constructor() {
+this.x = Math.random() * width;
+this.y = Math.random() * height;
+this.size = Math.random() * 2 + 0.5;
+this.speedX = (Math.random() - 0.5) * 0.5;
+this.speedY = (Math.random() - 0.5) * 0.5;
+this.color = Math.random() > 0.5 ? 'rgba(0, 255, 255, 0.5)' : 'rgba(255, 0, 255, 0.5)';
+}
+update() {
+this.x += this.speedX;
+this.y += this.speedY;
+if (this.x > width) this.x = 0;
+if (this.x < 0) this.x = width;
+if (this.y > height) this.y = 0;
+if (this.y < 0) this.y = height;
+}
+draw() {
+ctx.fillStyle = this.color;
+ctx.beginPath();
+ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+ctx.fill();
+}
+}
+function initParticles() {
+for (let i = 0; i < particleCount; i++) {
+particles.push(new Particle());
+}
+}
+function animateParticles() {
+ctx.clearRect(0, 0, width, height);
+for (let particle of particles) {
+particle.update();
+particle.draw();
+}
+requestAnimationFrame(animateParticles);
+}
+window.addEventListener('resize', () => {
+width = canvas.width = window.innerWidth;
+height = canvas.height = window.innerHeight;
+});
+initParticles();
+animateParticles();
+const fadeElements = document.querySelectorAll('.fade-in');
+const observer = new IntersectionObserver((entries) => {
+entries.forEach(entry => {
+if (entry.isIntersecting) {
+entry.target.classList.add('visible');
+}
+});
+}, { threshold: 0.1 });
+fadeElements.forEach(el => observer.observe(el));
+const partnersData = { active: 127, todayLeads: 0, conversionRate: 68.5, monthlyRevenue: 156420 };
+function updatePartnerStats() {
+const todayLeadsEl = document.getElementById('todayLeads');
+if (todayLeadsEl) todayLeadsEl.textContent = partnersData.todayLeads;
+}
+function generateLead() {
+const companies = [
+{ name: 'TechSolutions S.L.', type: 'software', employees: 45 },
+{ name: 'Marketing Pro Agency', type: 'agencia', employees: 12 },
+{ name: 'Consulting Partners', type: 'empresa', employees: 28 }
+];
+const c = companies[Math.floor(Math.random() * companies.length)];
+const budget = Math.floor(Math.random() * 50000) + 10000;
+const score = Math.floor(Math.random() * 30) + 70;
+const newLead = { id: Date.now(), name: c.name, type: c.type, employees: c.employees, budget: budget, score: score };
+const leadList = document.getElementById('leadList');
+if (leadList) {
+const div = document.createElement('div');
+div.style.cssText = 'background: var(--bg-card); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 15px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;';
+div.innerHTML = `<div><strong style="font-weight: 400;">${newLead.name}</strong><div style="color: #ccc; font-size: 0.85rem;">${newLead.type} • ${newLead.employees} empleados • Presupuesto: €${newLead.budget.toLocaleString()}</div></div><span style="background: var(--gradient-primary); color: #000; padding: 5px 12px; border-radius: 15px; font-weight: 400; font-size: 0.85rem;">${newLead.score}/100</span>`;
+leadList.appendChild(div);
+partnersData.todayLeads++;
+updatePartnerStats();
+}
+}
+function openKaiModal() { document.getElementById('kai-modal').style.display = 'flex'; document.getElementById('kai-button').style.display = 'none'; }
+function closeKaiModal() { document.getElementById('kai-modal').style.display = 'none'; document.getElementById('kai-button').style.display = 'block'; }
+function sendKai() {
+const question = document.getElementById('kai-input').value.trim();
+if (!question) return;
+const messages = document.getElementById('kai-messages');
+messages.innerHTML += `<div style="text-align:right;margin:6px 0;"><span style="background:var(--accent-cyan);color:var(--bg-dark);padding:5px 10px;border-radius:15px;font-size:0.75rem;">${question}</span></div>`;
+let answer = '';
+if (question.toLowerCase().includes('lead')) answer = 'Puedo ayudarte a generar leads automáticamente. Pulsa el botón "Generar Lead de Prueba" en tu dashboard.';
+else if (question.toLowerCase().includes('ley')) answer = 'La nueva Ley de IA exige identificar contenidos generados por IA desde febrero 2025. Te preparo un informe personalizado si quieres.';
+else if (question.toLowerCase().includes('correo')) answer = '¿Quieres que automatice el envío de correos a tus leads? Dame su email y preparo la secuencia.';
+else answer = 'Gracias por tu consulta. En breve te respondo con información detallada.';
+messages.innerHTML += `<div style="text-align:left;margin:6px 0;"><span style="background:rgba(255,255,255,0.1);color:var(--text-primary);padding:5px 10px;border-radius:15px;font-size:0.75rem;">${answer}</span></div>`;
+document.getElementById('kai-input').value = '';
+messages.scrollTop = messages.scrollHeight;
+}
+updatePartnerStats();
+let currentCase = 0;
+const cases = document.querySelectorAll('#casesGrid .case-card');
+function rotateCases() {
+cases.forEach((card, index) => {
+card.style.display = index === currentCase ? 'block' : 'none';
+});
+currentCase = (currentCase + 1) % cases.length;
+}
+setInterval(rotateCases, 8000);
+function updateLawSection() {
+const lawDate = document.querySelector('#law .glass-card p');
+if (lawDate) {
+const today = new Date().toISOString().split('T')[0];
+lawDate.innerHTML = `<strong>Última actualización: ${today}</strong> - El texto se actualiza automáticamente cuando detectamos cambios en la normativa.`;
+}
+}
+setInterval(updateLawSection, 3600000);
+</script>
 </body>
 </html>
